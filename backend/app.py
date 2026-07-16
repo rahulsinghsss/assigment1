@@ -81,6 +81,16 @@ def add_cors_headers(response):
     return response
 
 
+@app.route('/', methods=['GET'])
+def root():
+    return jsonify({'status': 'ok', 'message': 'skill-gap-backend', 'routes': ['/health', '/api/analyze']}), 200
+
+
+@app.errorhandler(404)
+def handle_404(e):
+    return jsonify({'error': 'Not found', 'status_code': 404}), 404
+
+
 @app.route('/health', methods=['GET'])
 def health():
     return jsonify({'status': 'ok'})
