@@ -25,7 +25,8 @@ function App() {
     formData.append('job_description', jobDescription)
 
     try {
-      const response = await fetch('/api/analyze', {
+      const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || ''
+      const response = await fetch(`${apiBase}/api/analyze`, {
         method: 'POST',
         body: formData
       })
