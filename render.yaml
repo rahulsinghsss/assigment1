@@ -4,8 +4,8 @@ services:
     env: docker
     region: oregon
     plan: free
-    root: backend
-    dockerfilePath: Dockerfile
+    root: .
+    dockerfilePath: backend/Dockerfile
     envVars:
       - key: PORT
         value: "5001"
