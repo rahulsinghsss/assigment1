@@ -25,7 +25,7 @@ function App() {
     formData.append('job_description', jobDescription)
 
     try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || ''
+      const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'https://assigment1-kb5t.onrender.com'
       const response = await fetch(`${apiBase}/api/analyze`, {
         method: 'POST',
         body: formData
